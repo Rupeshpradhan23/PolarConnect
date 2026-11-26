@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }} - Polar Outreach & Events{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <a href="{% url 'outreach:event_list' %}" style="font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px;">
+            &larr; Back to Outreach Events
+        </a>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <span class="badge badge-teal">{{ event.event_type }}</span>
+            <span class="badge" style="background:#d1fae5; color:#065f46;">{{ event.status }}</span>
+        </div>
+        <h1 class="page-heading" style="font-size: 32px; line-height: 1.25;">{{ event.title }}</h1>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="content-editorial">
+        <article class="editorial-col main">
+            <div class="article-meta-summary">
+                <div>Date & Time: <strong>{{ event.event_date|date:"l, F d, Y - H:i" }} UTC</strong></div>
+                <div>Venue: <strong>{{ event.location }}</strong></div>
+                <div>Host: <strong>{{ event.organizer }}</strong></div>
+            </div>
+
+            <div class="article-body">
+                <h3>Event Overview</h3>
+                <div style="font-size: 16px; line-height: 1.8; color: var(--color-text-main);">
+                    {{ event.description|linebreaks }}
+                </div>
+
+                <h3 style="margin-top: 30px;">Registration & Attendance</h3>
+                <p>
+                    Participation is open to scientists, climate educators, university students, and members of the public.
+                </p>
+                {% if event.registration_url %}
+                    <div style="margin-top: 18px;">
+                        <a href="{{ event.registration_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Complete Online Registration ↗</a>
+                    </div>
+                {% else %}
+                    <p style="font-size: 13px; color: var(--color-muted);">(No pre-registration needed; open streaming session)</p>
+                {% endif %}
+            </div>
+        </article>
+
+        <aside class="editorial-col sidebar">
+            <div class="sidebar-box">
+                <h3 class="box-title">Event Schedule</h3>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Event Type</span>
+                    <span class="box-stat-num">{{ event.event_type }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Scheduled Date</span>
+                    <span class="box-stat-num">{{ event.event_date|date:"Y-m-d" }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Location</span>
+                    <span class="box-stat-num">{{ event.location }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Organizer</span>
+                    <span class="box-stat-num">{{ event.organizer }}</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

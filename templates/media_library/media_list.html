@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Polar Multimedia Library - Polar Knowledge Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Visual & Audio Dissemination</span>
+        <h1 class="page-heading">Polar Multimedia Library</h1>
+        <p class="page-lead">
+            Curated expedition photography, calving time-lapses, underwater ROV deep-sea surveys, and documentary records preserved with attribution.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="filter-panel">
+        <form method="get" action="{% url 'media_library:media_list' %}" class="filter-form-row">
+            <div class="form-field-group">
+                <label for="type">Media Format</label>
+                <select id="type" name="type" class="filter-select">
+                    <option value="">All Formats</option>
+                    {% for code, label in media_types %}
+                        <option value="{{ code }}" {% if code == selected_type %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-field-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" class="filter-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.slug }}" {% if cat.slug == selected_category %}selected{% endif %}>
+                            {{ cat.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary">Filter Media</button>
+                <a href="{% url 'media_library:media_list' %}" class="btn btn-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="section-header-flex">
+        <h3 class="section-heading" style="font-size:20px;">Media Records ({{ media_items|length }} found)</h3>
+    </div>
+
+    {% if media_items %}
+        <div class="editorial-grid">
+            {% for item in media_items %}
+                <div class="research-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="badge badge-teal">{{ item.media_type }}</span>
+                            <span class="badge badge-category">{{ item.category.name }}</span>
+                        </div>
+                        <h3 class="card-heading">{{ item.title }}</h3>
+                        <div class="card-author">
+                            {% if item.source %}Attribution: <strong>{{ item.source }}</strong>{% endif %}
+                        </div>
+                        <p class="card-snippet">{{ item.description }}</p>
+                    </div>
+                    <div class="card-action-bar">
+                        {% if item.media_url %}
+                            <a href="{{ item.media_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Access Media Stream ↗</a>
+                        {% endif %}
+                        {% if item.media_file %}
+                            <a href="{{ item.media_file.url }}" target="_blank" class="btn btn-sm btn-secondary">View File</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <div class="empty-icon">🎞️</div>
+            <h3>No multimedia items found</h3>
+            <p>No media records found matching your filters.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Scientific Research Repository - Polar Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Open Scientific Literature</span>
+        <h1 class="page-heading">Scientific Research Repository</h1>
+        <p class="page-lead">
+            Access indexed publications, sub-ice oceanographic measurements, basal melt studies, and cryospheric climate modeling across Arctic and Antarctic research domains.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <!-- Search & Filter Panel -->
+    <div class="filter-panel">
+        <form method="get" action="{% url 'repository:research_list' %}">
+            <div class="filter-form-row">
+                <div class="form-field-group" style="flex: 2;">
+                    <label for="q">Keyword, Author or Topic</label>
+                    <input type="text" id="q" name="q" value="{{ query }}" placeholder="e.g. Thwaites, sea ice, permafrost, Lindqvist..." class="filter-input">
+                </div>
+
+                <div class="form-field-group">
+                    <label for="category">Research Category</label>
+                    <select id="category" name="category" class="filter-select">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.slug }}" {% if cat.slug == selected_category %}selected{% endif %}>
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a href="{% url 'repository:research_list' %}" class="btn btn-secondary">Reset</a>
+                </div>
+            </div>
+
+            <div class="cookie-bar">
+                <label>
+                    <input type="checkbox" name="remember_category" value="yes" {% if selected_category %}checked{% endif %}>
+                    Remember my selected category via browser preference cookie
+                </label>
+                {% if selected_category %}
+                    <span>&bull;</span>
+                    <a href="{% url 'repository:research_list' %}?remember_category=clear" style="color:var(--color-arctic-blue);">Clear Cookie Preference</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Header & Action -->
+    <div class="section-header-flex">
+        <div>
+            <h3 class="section-heading" style="font-size:20px;">Indexed Publications ({{ papers|length }} found)</h3>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'repository:submit_research' %}" class="btn btn-sm btn-primary">+ Submit Research Paper</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={% url 'repository:submit_research' %}" class="btn btn-sm btn-secondary">Sign in to Submit Paper</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Publications Grid -->
+    {% if papers %}
+        <div class="editorial-grid">
+            {% for paper in papers %}
+                <div class="research-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="badge badge-category">{{ paper.category.name }}</span>
+                            <span class="card-date">{{ paper.publication_date|date:"F d, Y" }}</span>
+                        </div>
+                        <h3 class="card-heading">
+                            <a href="{{ paper.get_absolute_url }}">{{ paper.title }}</a>
+                        </h3>
+                        <div class="card-author">Lead Author: <strong>{{ paper.author }}</strong></div>
+                        <p class="card-snippet">{{ paper.abstract|truncatewords:28 }}</p>
+                    </div>
+                    <div class="card-action-bar">
+                        <span style="font-size:12px; color:var(--color-muted); max-width:65%;">
+                            Keywords: {{ paper.keywords|truncatewords:4 }}
+                        </span>
+                        <a href="{{ paper.get_absolute_url }}" class="btn btn-sm btn-secondary">Read Paper &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <div class="empty-icon">🔍</div>
+            <h3>No publications found</h3>
+            <p>No research papers found matching your criteria. Try adjusting your search query or choosing another category.</p>
+            <div style="margin-top: 16px;">
+                <a href="{% url 'repository:research_list' %}" class="btn btn-sm btn-secondary">Clear Search Filters</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

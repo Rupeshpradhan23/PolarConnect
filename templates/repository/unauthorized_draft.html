@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Draft Paper - Unauthorized{% endblock %}
+
+{% block content %}
+<h2>Content Unavailable</h2>
+<p>This research paper is currently in <strong>Draft</strong> status and is not yet publicly visible.</p>
+<p>If you are an administrator or the author, please <a href="{% url 'accounts:login' %}">log in</a> to view this record.</p>
+<p><a href="{% url 'repository:research_list' %}">&larr; Return to Published Research</a></p>
+{% endblock %}

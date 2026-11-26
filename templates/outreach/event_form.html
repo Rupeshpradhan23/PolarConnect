@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Propose Outreach Event - Polar Knowledge Portal{% endblock %}
+
+{% block content %}
+<a href="{% url 'outreach:event_list' %}" class="back-link">&larr; Cancel and Return</a>
+
+<div class="form-card">
+    <div class="form-header">
+        <h2>Propose Science Outreach Event</h2>
+        <p>Schedule a polar science webinar, academic workshop, school campaign, or public exhibition.</p>
+    </div>
+
+    <form method="post" class="django-form">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="alert alert-error">
+                <strong>Please correct the errors in the form below.</strong>
+            </div>
+            {{ form.non_field_errors }}
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <div class="alert alert-info" style="margin-top:16px;">
+            <small>ℹ️ <strong>Event Moderation:</strong> Submitted events remain in <strong>Draft</strong> status until confirmed by outreach coordinators.</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Event Proposal</button>
+            <a href="{% url 'outreach:event_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

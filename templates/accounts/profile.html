@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Contributor Profile: {{ user.username }} - Polar Science Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Contributor Dashboard</span>
+        <h1 class="page-heading">User Profile: {{ user.username }}</h1>
+        <p class="page-lead">
+            Manage your scientific contributions, draft research manuscripts, and outreach event proposals.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="content-editorial">
+        <div class="editorial-col main">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--color-navy-deep); margin-bottom: 16px;">
+                Your Research Manuscripts
+            </h3>
+            {% if user_papers %}
+                <div class="editorial-grid" style="grid-template-columns: 1fr;">
+                    {% for p in user_papers %}
+                        <div class="research-card">
+                            <div class="card-header-meta">
+                                <span class="badge badge-category">{{ p.category.name }}</span>
+                                <span class="badge {% if p.status == 'Published' %}badge-teal{% else %}badge-category{% endif %}">{{ p.status }}</span>
+                            </div>
+                            <h4 class="card-heading"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h4>
+                            <div class="card-author">Date: {{ p.publication_date }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="font-size: 14px; color: var(--color-muted); font-style: italic; margin-bottom: 30px;">
+                    No research publications currently associated with your username.
+                </p>
+            {% endif %}
+
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--color-navy-deep); margin: 30px 0 16px 0;">
+                Your Educational Modules
+            </h3>
+            {% if user_resources %}
+                <div class="editorial-grid" style="grid-template-columns: 1fr;">
+                    {% for r in user_resources %}
+                        <div class="research-card">
+                            <div class="card-header-meta">
+                                <span class="badge badge-teal">{{ r.resource_type }}</span>
+                                <span class="badge {% if r.status == 'Published' %}badge-teal{% else %}badge-category{% endif %}">{{ r.status }}</span>
+                            </div>
+                            <h4 class="card-heading"><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></h4>
+                            <div class="card-author">Difficulty: {{ r.difficulty_level }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="font-size: 14px; color: var(--color-muted); font-style: italic;">
+                    No educational modules submitted under this account.
+                </p>
+            {% endif %}
+        </div>
+
+        <aside class="editorial-col sidebar">
+            <div class="sidebar-box">
+                <h3 class="box-title">Account Details</h3>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Username</span>
+                    <span class="box-stat-num">{{ user.username }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">System Role</span>
+                    <span class="box-stat-num">
+                        {% if user.is_superuser %}
+                            Administrator
+                        {% elif user.is_staff %}
+                            Staff Editor
+                        {% else %}
+                            Contributor
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Permissions Group</span>
+                    <span class="box-stat-num">
+                        {% for g in user.groups.all %}{{ g.name }}{% empty %}Standard{% endfor %}
+                    </span>
+                </div>
+            </div>
+
+            <div class="sidebar-box" style="margin-top: 24px;">
+                <h3 class="box-title">Contribution Actions</h3>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="{% url 'repository:submit_research' %}" class="btn btn-primary btn-sm">+ Submit Research</a>
+                    <a href="{% url 'education:submit_resource' %}" class="btn btn-secondary btn-sm">+ Submit Educational Guide</a>
+                    <a href="{% url 'outreach:submit_event' %}" class="btn btn-secondary btn-sm">+ Propose Outreach Event</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

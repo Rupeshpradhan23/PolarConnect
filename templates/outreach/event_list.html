@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Outreach & Science Events - Polar Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Science Engagement & Public Symposia</span>
+        <h1 class="page-heading">Polar Outreach & Events</h1>
+        <p class="page-lead">
+            International research webinars, glaciology remote sensing workshops, public climate exhibitions, and polar youth summits.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="filter-panel">
+        <form method="get" action="{% url 'outreach:event_list' %}" class="filter-form-row">
+            <div class="form-field-group">
+                <label for="type">Event Type</label>
+                <select id="type" name="type" class="filter-select">
+                    <option value="">All Types</option>
+                    {% for code, label in event_types %}
+                        <option value="{{ code }}" {% if code == selected_type %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-field-group">
+                <label for="status">Event Status</label>
+                <select id="status" name="status" class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Published" {% if selected_status == 'Published' %}selected{% endif %}>Published / Upcoming</option>
+                    <option value="Completed" {% if selected_status == 'Completed' %}selected{% endif %}>Completed</option>
+                </select>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary">Filter Events</button>
+                <a href="{% url 'outreach:event_list' %}" class="btn btn-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="section-header-flex">
+        <div>
+            <h3 class="section-heading" style="font-size:20px;">Scheduled Events ({{ events|length }} found)</h3>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'outreach:submit_event' %}" class="btn btn-sm btn-primary">+ Propose Outreach Event</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={% url 'outreach:submit_event' %}" class="btn btn-sm btn-secondary">Sign in to Propose</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if events %}
+        <div>
+            {% for evt in events %}
+                <div class="event-row-card">
+                    <div class="event-date-badge">
+                        <span class="event-date-month">{{ evt.event_date|date:"M" }}</span>
+                        <span class="event-date-day">{{ evt.event_date|date:"d" }}</span>
+                    </div>
+                    <div class="event-info">
+                        <span class="badge badge-teal" style="margin-bottom:6px;">{{ evt.event_type }}</span>
+                        <h4><a href="{{ evt.get_absolute_url }}" style="color:var(--color-navy-deep); text-decoration:none;">{{ evt.title }}</a></h4>
+                        <p>{{ evt.description|truncatewords:24 }}</p>
+                        <div class="event-meta-line">
+                            <span>📍 {{ evt.location }}</span>
+                            <span>👥 Organizer: {{ evt.organizer }}</span>
+                            <span>🕒 {{ evt.event_date|date:"H:i" }} UTC</span>
+                        </div>
+                    </div>
+                    <div>
+                        <a href="{{ evt.get_absolute_url }}" class="btn btn-sm btn-primary">Details & RSVP &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <div class="empty-icon">🌐</div>
+            <h3>No events found</h3>
+            <p>No outreach events found matching your criteria.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

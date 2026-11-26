@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ resource.title }} - Educational Resources{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <a href="{% url 'education:resource_list' %}" style="font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px;">
+            &larr; Back to Educational Resources
+        </a>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <span class="badge badge-teal">{{ resource.resource_type }}</span>
+            <span class="badge badge-category">{{ resource.difficulty_level }}</span>
+            <span class="badge" style="background:#d1fae5; color:#065f46;">{{ resource.status }}</span>
+        </div>
+        <h1 class="page-heading" style="font-size: 32px; line-height: 1.25;">{{ resource.title }}</h1>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="content-editorial">
+        <article class="editorial-col main">
+            <div class="article-meta-summary">
+                <div>Contributor: <strong>{{ resource.author }}</strong></div>
+                <div>Category: <strong>{{ resource.category.name }}</strong></div>
+                <div>Pedagogical Type: <strong>{{ resource.resource_type }}</strong></div>
+                <div>Difficulty: <strong>{{ resource.difficulty_level }}</strong></div>
+            </div>
+
+            <div class="article-body">
+                <h3>Learning Module Content</h3>
+                <div style="font-size: 16px; line-height: 1.8; color: var(--color-text-main);">
+                    {{ resource.content|linebreaks }}
+                </div>
+            </div>
+        </article>
+
+        <aside class="editorial-col sidebar">
+            <div class="sidebar-box">
+                <h3 class="box-title">Module Information</h3>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Format</span>
+                    <span class="box-stat-num">{{ resource.resource_type }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Difficulty</span>
+                    <span class="box-stat-num">{{ resource.difficulty_level }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Category</span>
+                    <span class="box-stat-num">{{ resource.category.name }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Added On</span>
+                    <span class="box-stat-num">{{ resource.created_at|date:"Y-m-d" }}</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

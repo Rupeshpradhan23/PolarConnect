@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Polar Science Outreach & Knowledge Repository{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Section A: Professional Navigation Bar -->
+    <header class="site-header">
+        <div class="header-meta-bar">
+            <div class="container meta-inner">
+                <span>INT253 Web Development in Python using Django &bull; Institutional Knowledge System</span>
+                <span>Theme: Smart Education &bull; Cryosphere Monitoring & Polar Dissemination</span>
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="container header-inner">
+                <a href="{% url 'home' %}" class="portal-brand">
+                    <div class="brand-symbol">❄</div>
+                    <div class="brand-text-block">
+                        <h1>Polar Science Portal</h1>
+                        <p>Arctic & Antarctic Research Dissemination</p>
+                    </div>
+                </a>
+
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                        <li><a href="{% url 'repository:research_list' %}" class="nav-link {% if 'repository' in request.resolver_match.namespaces %}active{% endif %}">Research</a></li>
+                        <li><a href="{% url 'education:resource_list' %}" class="nav-link {% if 'education' in request.resolver_match.namespaces %}active{% endif %}">Education</a></li>
+                        <li><a href="{% url 'media_library:media_list' %}" class="nav-link {% if 'media_library' in request.resolver_match.namespaces %}active{% endif %}">Media</a></li>
+                        <li><a href="{% url 'outreach:event_list' %}" class="nav-link {% if 'outreach' in request.resolver_match.namespaces %}active{% endif %}">Outreach</a></li>
+                        <li><a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+
+                        <li class="nav-auth-group">
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'accounts:profile' %}" class="nav-link">👤 {{ user.username }}</a>
+                                {% if user.is_staff %}
+                                    <a href="{% url 'admin:index' %}" class="btn btn-sm btn-secondary">Admin</a>
+                                {% endif %}
+                                <a href="{% url 'accounts:logout' %}" class="btn btn-sm btn-secondary">Logout</a>
+                            {% else %}
+                                <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-primary">Sign In</a>
+                                <a href="{% url 'admin:index' %}" class="btn btn-sm btn-secondary">Admin</a>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="container" style="margin-top: 20px;">
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% else %}alert-info{% endif %}" style="padding:12px 18px; border-radius:var(--radius-sm); font-size:14px; margin-bottom:12px; background:{% if message.tags == 'success' %}#ecfdf5; color:#065f46; border-left:4px solid #10b981;{% else %}#f0f9ff; color:#0369a1; border-left:4px solid #0284c7;{% endif %}">
+                    <strong>{{ message.tags|upper }}:</strong> {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Section I: Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>Polar Science Portal</h4>
+                    <p>
+                        An integrated knowledge repository and dissemination platform connecting polar cryosphere research, academic education, multimedia documentation, and international outreach initiatives.
+                    </p>
+                    <p style="font-size: 12px; color: #64748b;">
+                        Academic Web Project &bull; Built with Python & Django
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About the Portal</a></li>
+                        <li><a href="{% url 'repository:research_list' %}">Scientific Research</a></li>
+                        <li><a href="{% url 'education:resource_list' %}">Educational Resources</a></li>
+                        <li><a href="{% url 'media_library:media_list' %}">Multimedia Library</a></li>
+                        <li><a href="{% url 'outreach:event_list' %}">Outreach & Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Dissemination</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'repository:research_list' %}?category=glaciology-ice-sheets">Glaciology Studies</a></li>
+                        <li><a href="{% url 'repository:research_list' %}?category=polar-climatology">Polar Climatology</a></li>
+                        <li><a href="{% url 'repository:research_list' %}?category=polar-marine-ecology-biodiversity">Marine Biodiversity</a></li>
+                        <li><a href="{% url 'education:resource_list' %}?difficulty=Beginner">Introductory Guides</a></li>
+                        <li><a href="{% url 'outreach:event_list' %}?status=Published">Webinars & Symposia</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>System Access</h4>
+                    <ul class="footer-links">
+                        {% if user.is_authenticated %}
+                            <li><a href="{% url 'accounts:profile' %}">Contributor Dashboard</a></li>
+                            <li><a href="{% url 'repository:submit_research' %}">Submit Research</a></li>
+                            <li><a href="{% url 'education:submit_resource' %}">Submit Resource</a></li>
+                            <li><a href="{% url 'accounts:logout' %}">Sign Out</a></li>
+                        {% else %}
+                            <li><a href="{% url 'accounts:login' %}">Contributor Login</a></li>
+                        {% endif %}
+                        <li><a href="{% url 'admin:index' %}">Django Admin Console</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; {% now "Y" %} Integrated Polar Science Outreach & Knowledge Repository. All rights reserved.</span>
+                <span>INT253 Web Development in Python using Django &bull; Academic Project Demonstration</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

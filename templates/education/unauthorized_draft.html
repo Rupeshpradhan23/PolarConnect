@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Draft Resource - Unauthorized{% endblock %}
+
+{% block content %}
+<h2>Content Unavailable</h2>
+<p>This educational resource is currently in <strong>Draft</strong> status and has not yet been approved for public release.</p>
+<p><a href="{% url 'education:resource_list' %}">&larr; Return to Educational Resources</a></p>
+{% endblock %}

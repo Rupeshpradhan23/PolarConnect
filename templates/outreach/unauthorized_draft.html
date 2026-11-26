@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Draft Event - Unauthorized{% endblock %}
+
+{% block content %}
+<h2>Event Unavailable</h2>
+<p>This event is currently in <strong>Draft</strong> status and has not yet been published.</p>
+<p><a href="{% url 'outreach:event_list' %}">&larr; Return to Outreach Events</a></p>
+{% endblock %}

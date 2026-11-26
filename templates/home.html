@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+
+{% block title %}Polar Science Outreach, Knowledge Repository & Media Portal{% endblock %}
+
+{% block content %}
+
+<!-- B. HERO SECTION (Visual Centerpiece with pure CSS atmospheric glacier backdrop) -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-inner">
+            <div class="hero-pill">
+                ❄ Integrated Cryosphere & Climate Knowledge Platform
+            </div>
+            <h1 class="hero-title">
+                Exploring Earth's Polar Frontiers Through <span>Science, Research & Outreach</span>
+            </h1>
+            <p class="hero-description">
+                A centralized institutional knowledge repository dedicated to polar climatology, ice sheet dynamics, glaciology, and fragile polar ecosystems across the Arctic and Antarctic regions.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'repository:research_list' %}" class="btn btn-hero-primary">Explore Research Repository</a>
+                <a href="{% url 'education:resource_list' %}" class="btn btn-hero-secondary">Explore Knowledge & Learning</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- C. INTRODUCTION SECTION (Clean Editorial 2-Column Layout) -->
+<section class="section-gap">
+    <div class="container">
+        <div class="intro-layout">
+            <div>
+                <span class="section-tag">Institutional Purpose</span>
+                <h2 class="section-heading">Connecting Polar Discovery with Global Education</h2>
+                <p class="intro-lead-text">
+                    The Polar Science Portal addresses the critical challenge of scientific fragmentation by integrating peer-reviewed research, classroom educational resources, multimedia documentation, and outreach events into one accessible system.
+                </p>
+                <p class="intro-body-text">
+                    Whether evaluating the grounding line retreat of West Antarctic ice streams, investigating the weakening circum-Arctic jet stream, or inspiring the next generation of climate researchers, our repository provides authenticated knowledge and pedagogical modules.
+                </p>
+                <a href="{% url 'about' %}" class="btn btn-secondary">Learn About Our Mission &rarr;</a>
+            </div>
+
+            <div class="intro-highlights">
+                <div class="highlight-item">
+                    <div class="highlight-icon">🔬</div>
+                    <div class="highlight-content">
+                        <h4>Open Scientific Access</h4>
+                        <p>Indexed papers and field observations covering glaciology, oceanography, and polar ecology.</p>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎓</div>
+                    <div class="highlight-content">
+                        <h4>Curriculum & Pedagogical Guides</h4>
+                        <p>Structured articles and university lab modules graded from Beginner to Advanced levels.</p>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🌐</div>
+                    <div class="highlight-content">
+                        <h4>International Engagement</h4>
+                        <p>Interactive webinars and workshops connecting students with polar base researchers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- D. EXPLORE THE PORTAL SECTION (4 Distinct Domain Cards) -->
+<section class="section-gap section-alt">
+    <div class="container">
+        <div class="section-intro centered">
+            <span class="section-tag">Core Disciplines</span>
+            <h2 class="section-heading">Explore the Knowledge Portal</h2>
+            <p class="section-lead">
+                Navigate the four specialized wings of the portal designed for researchers, educators, students, and science communicators.
+            </p>
+        </div>
+
+        <div class="domains-grid">
+            <div class="domain-card">
+                <div>
+                    <div class="domain-icon">📄</div>
+                    <h3 class="domain-title">Scientific Research</h3>
+                    <p class="domain-desc">
+                        Explore peer-reviewed publications, ice sheet grounding line analyses, and climate dynamics datasets.
+                    </p>
+                </div>
+                <a href="{% url 'repository:research_list' %}" class="domain-action">Browse Repository &rarr;</a>
+            </div>
+
+            <div class="domain-card">
+                <div>
+                    <div class="domain-icon">🎓</div>
+                    <h3 class="domain-title">Educational Resources</h3>
+                    <p class="domain-desc">
+                        Access structured learning materials, albedo feedback explainers, and polar adaptation study guides.
+                    </p>
+                </div>
+                <a href="{% url 'education:resource_list' %}" class="domain-action">Explore Learning &rarr;</a>
+            </div>
+
+            <div class="domain-card">
+                <div>
+                    <div class="domain-icon">🎥</div>
+                    <h3 class="domain-title">Polar Media Library</h3>
+                    <p class="domain-desc">
+                        Discover authentic expedition photography, iceberg calving video logs, and deep-sea benthic surveys.
+                    </p>
+                </div>
+                <a href="{% url 'media_library:media_list' %}" class="domain-action">View Media Collection &rarr;</a>
+            </div>
+
+            <div class="domain-card">
+                <div>
+                    <div class="domain-icon">🌐</div>
+                    <h3 class="domain-title">Outreach & Events</h3>
+                    <p class="domain-desc">
+                        Participate in international polar webinars, SAR remote sensing workshops, and public exhibitions.
+                    </p>
+                </div>
+                <a href="{% url 'outreach:event_list' %}" class="domain-action">View Events Calendar &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- E. FEATURED RESEARCH SECTION (Real database entries as clean editorial cards) -->
+<section class="section-gap">
+    <div class="container">
+        <div class="section-header-flex">
+            <div>
+                <span class="section-tag">Peer-Reviewed Literature</span>
+                <h2 class="section-heading">Featured Scientific Research</h2>
+                <p class="section-lead">Recent publications and observational datasets across Arctic and Antarctic domains.</p>
+            </div>
+            <a href="{% url 'repository:research_list' %}" class="view-all-link">View All Research ({{ research_count }}) &rarr;</a>
+        </div>
+
+        {% if recent_papers %}
+            <div class="editorial-grid">
+                {% for paper in recent_papers %}
+                    <div class="research-card">
+                        <div>
+                            <div class="card-header-meta">
+                                <span class="badge badge-category">{{ paper.category.name }}</span>
+                                <span class="card-date">{{ paper.publication_date|date:"M Y" }}</span>
+                            </div>
+                            <h3 class="card-heading">
+                                <a href="{{ paper.get_absolute_url }}">{{ paper.title }}</a>
+                            </h3>
+                            <div class="card-author">By {{ paper.author }}</div>
+                            <p class="card-snippet">{{ paper.abstract|truncatewords:26 }}</p>
+                        </div>
+                        <div class="card-action-bar">
+                            <span style="font-size:12px; color:var(--color-muted);">Keywords: {{ paper.keywords|truncatewords:3 }}</span>
+                            <a href="{{ paper.get_absolute_url }}" class="btn btn-sm btn-secondary">Read Paper &rarr;</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-box">
+                <div class="empty-icon">📄</div>
+                <h3>No research papers currently available</h3>
+                <p>New scientific papers are undergoing editorial review. Check back soon or visit the repository.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- F. EDUCATIONAL KNOWLEDGE SECTION -->
+<section class="section-gap section-alt">
+    <div class="container">
+        <div class="section-header-flex">
+            <div>
+                <span class="section-tag">Smart Education</span>
+                <h2 class="section-heading">Educational Knowledge Modules</h2>
+                <p class="section-lead">Pedagogical explainers and study materials categorized by complexity level.</p>
+            </div>
+            <a href="{% url 'education:resource_list' %}" class="view-all-link">Browse All Modules ({{ education_count }}) &rarr;</a>
+        </div>
+
+        {% if recent_resources %}
+            <div class="editorial-grid">
+                {% for res in recent_resources %}
+                    <div class="research-card">
+                        <div>
+                            <div class="card-header-meta">
+                                <span class="badge badge-teal">{{ res.resource_type }}</span>
+                                <span class="badge badge-category">{{ res.difficulty_level }}</span>
+                            </div>
+                            <h3 class="card-heading">
+                                <a href="{{ res.get_absolute_url }}">{{ res.title }}</a>
+                            </h3>
+                            <div class="card-author">Category: {{ res.category.name }} &bull; Contributor: {{ res.author }}</div>
+                            <p class="card-snippet">{{ res.content|truncatewords:26 }}</p>
+                        </div>
+                        <div class="card-action-bar">
+                            <span style="font-size:12px; color:var(--color-muted);">Level: {{ res.difficulty_level }}</span>
+                            <a href="{{ res.get_absolute_url }}" class="btn btn-sm btn-secondary">Explore Material &rarr;</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-box">
+                <div class="empty-icon">🎓</div>
+                <h3>No educational modules available</h3>
+                <p>Educational resources will appear here once approved by portal moderators.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- G. OUTREACH SECTION (Upcoming Events in a Clean Editorial Layout) -->
+<section class="section-gap">
+    <div class="container">
+        <div class="section-header-flex">
+            <div>
+                <span class="section-tag">Science Engagement</span>
+                <h2 class="section-heading">Upcoming Outreach & Scientific Events</h2>
+                <p class="section-lead">International webinars, remote sensing workshops, and public polar symposia.</p>
+            </div>
+            <a href="{% url 'outreach:event_list' %}" class="view-all-link">View Full Schedule &rarr;</a>
+        </div>
+
+        {% if upcoming_events %}
+            <div>
+                {% for evt in upcoming_events %}
+                    <div class="event-row-card">
+                        <div class="event-date-badge">
+                            <span class="event-date-month">{{ evt.event_date|date:"M" }}</span>
+                            <span class="event-date-day">{{ evt.event_date|date:"d" }}</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="badge badge-teal" style="margin-bottom:6px;">{{ evt.event_type }}</span>
+                            <h4><a href="{{ evt.get_absolute_url }}" style="color:var(--color-navy-deep); text-decoration:none;">{{ evt.title }}</a></h4>
+                            <p>{{ evt.description|truncatewords:22 }}</p>
+                            <div class="event-meta-line">
+                                <span>📍 {{ evt.location }}</span>
+                                <span>👥 Host: {{ evt.organizer }}</span>
+                                <span>🕒 {{ evt.event_date|date:"H:i" }} UTC</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="{{ evt.get_absolute_url }}" class="btn btn-sm btn-primary">Details & RSVP</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-box">
+                <div class="empty-icon">🌐</div>
+                <h3>No upcoming events scheduled</h3>
+                <p>Check back shortly for newly scheduled webinars and glaciology symposia.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- H. STATISTICS SECTION (Subtle Dynamic Database Metric Band) -->
+<section class="metrics-band">
+    <div class="container">
+        <div class="metrics-grid">
+            <div>
+                <div class="metric-item-num">{{ research_count }}</div>
+                <div class="metric-item-label">Research Publications</div>
+            </div>
+            <div>
+                <div class="metric-item-num">{{ education_count }}</div>
+                <div class="metric-item-label">Educational Modules</div>
+            </div>
+            <div>
+                <div class="metric-item-num">{{ media_count }}</div>
+                <div class="metric-item-label">Multimedia Items</div>
+            </div>
+            <div>
+                <div class="metric-item-num">{{ events_count }}</div>
+                <div class="metric-item-label">Outreach & Webinars</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

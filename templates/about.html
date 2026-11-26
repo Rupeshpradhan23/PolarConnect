@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}About the Portal - Polar Science Dissemination{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Institutional Overview</span>
+        <h1 class="page-heading">About the Polar Knowledge & Outreach Portal</h1>
+        <p class="page-lead">
+            A centralized platform dedicated to aggregating, preserving, and disseminating Arctic and Antarctic research, cryospheric monitoring data, and polar climate education.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="content-editorial">
+        <div class="editorial-col main">
+            <h2>Mission & Objectives</h2>
+            <p>
+                The Polar Science Portal addresses the critical challenge of scientific fragmentation by integrating four vital pillars of polar study into an accessible, open-access architecture:
+            </p>
+
+            <div class="feature-checklist">
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Centralized Research Repository</h4>
+                        <p>Providing researchers, glaciologists, and climatologists with an indexed repository for peer-reviewed papers, observational data, and grounding line surveys.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Smart Educational Dissemination</h4>
+                        <p>Bridging complex polar physical mechanisms—such as the ice-albedo feedback and thermohaline circulation—into structured learning materials and university curricula.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Multimedia Archiving</h4>
+                        <p>Curating authentic photographic records, expedition time-lapses, underwater ROV explorations, and documentaries under open attribution standards.</p>
+                    </div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Global Science Outreach</h4>
+                        <p>Facilitating public participation through international scientific webinars, youth summits, and cryospheric remote sensing workshops.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Academic Implementation (INT253)</h2>
+            <p>
+                Developed in adherence to the <em>INT253 Web Development in Python using Django</em> syllabus, demonstrating production-grade implementation of:
+            </p>
+            <ul>
+                <li><strong>Django Architecture & ORM:</strong> Relational models with cross-app foreign key relationships, validation rules, choices, and protected cascading deletions.</li>
+                <li><strong>Role-Based Access Control:</strong> Distinct privileges for lead administrators, scientific contributors, and public consumers using Django's built-in authentication.</li>
+                <li><strong>Secure Form Handling:</strong> Server-side model forms with CSRF verification and draft editorial moderation pipelines.</li>
+                <li><strong>State & Cookie Management:</strong> Session authentication combined with personalized category remembering.</li>
+            </ul>
+        </div>
+
+        <div class="editorial-col sidebar">
+            <div class="sidebar-box">
+                <h3 class="box-title">Portal Overview</h3>
+                <div class="box-stat-item">
+                    <span class="box-stat-num">{{ research_count }}</span>
+                    <span class="box-stat-label">Published Research Papers</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-num">{{ education_count }}</span>
+                    <span class="box-stat-label">Educational Modules</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-num">{{ media_count }}</span>
+                    <span class="box-stat-label">Archived Media Items</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-num">{{ events_count }}</span>
+                    <span class="box-stat-label">Outreach & Webinars</span>
+                </div>
+            </div>
+
+            <div class="sidebar-box" style="margin-top: 24px;">
+                <h3 class="box-title">Get Involved</h3>
+                <p style="font-size: 13px; color: var(--color-muted); line-height: 1.6; margin-bottom: 16px;">
+                    Qualified scientists and academic educators can contribute publications or educational modules.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'repository:submit_research' %}" class="btn btn-primary btn-sm" style="width: 100%;">Submit Research</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-sm" style="width: 100%;">Sign In to Contribute</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

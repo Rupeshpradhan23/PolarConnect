@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Educational Knowledge Resources - Polar Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <span class="section-tag">Smart Education & Pedagogical Dissemination</span>
+        <h1 class="page-heading">Educational Knowledge Resources</h1>
+        <p class="page-lead">
+            High-quality study modules, albedo feedback explanations, university lab curricula, and polar adaptation guides designed for students, teachers, and independent researchers.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <!-- Filter Panel -->
+    <div class="filter-panel">
+        <form method="get" action="{% url 'education:resource_list' %}" class="filter-form-row">
+            <div class="form-field-group">
+                <label for="category">Subject Category</label>
+                <select id="category" name="category" class="filter-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.slug }}" {% if cat.slug == selected_category %}selected{% endif %}>
+                            {{ cat.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-field-group">
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty" name="difficulty" class="filter-select">
+                    <option value="">All Levels</option>
+                    {% for code, label in difficulty_choices %}
+                        <option value="{{ code }}" {% if code == selected_difficulty %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a href="{% url 'education:resource_list' %}" class="btn btn-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Header & Action -->
+    <div class="section-header-flex">
+        <div>
+            <h3 class="section-heading" style="font-size:20px;">Educational Materials ({{ resources|length }} found)</h3>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'education:submit_resource' %}" class="btn btn-sm btn-primary">+ Submit Educational Resource</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}?next={% url 'education:submit_resource' %}" class="btn btn-sm btn-secondary">Sign in to Submit</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Grid -->
+    {% if resources %}
+        <div class="editorial-grid">
+            {% for res in resources %}
+                <div class="research-card">
+                    <div>
+                        <div class="card-header-meta">
+                            <span class="badge badge-teal">{{ res.resource_type }}</span>
+                            <span class="badge badge-category">{{ res.difficulty_level }}</span>
+                        </div>
+                        <h3 class="card-heading">
+                            <a href="{{ res.get_absolute_url }}">{{ res.title }}</a>
+                        </h3>
+                        <div class="card-author">Category: {{ res.category.name }} &bull; Contributor: {{ res.author }}</div>
+                        <p class="card-snippet">{{ res.content|truncatewords:28 }}</p>
+                    </div>
+                    <div class="card-action-bar">
+                        <span style="font-size:12px; color:var(--color-muted);">Level: {{ res.difficulty_level }}</span>
+                        <a href="{{ res.get_absolute_url }}" class="btn btn-sm btn-secondary">Explore Guide &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <div class="empty-icon">📚</div>
+            <h3>No educational resources found</h3>
+            <p>No educational resources found matching the selected filters. Try broadening your criteria.</p>
+            <div style="margin-top: 16px;">
+                <a href="{% url 'education:resource_list' %}" class="btn btn-sm btn-secondary">Clear Filters</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

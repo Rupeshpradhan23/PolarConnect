@@ -1,0 +1,22 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3-journal
+
+# Local Environment
+venv/
+env/
+ENV/
+.env
+
+# Media Uploads (keep directory, ignore bulky temporary binaries if needed)
+media/research_documents/*
+!media/research_documents/.gitkeep
+media/media_uploads/*
+!media/media_uploads/.gitkeep
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp

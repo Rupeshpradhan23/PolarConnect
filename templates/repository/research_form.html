@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Research Paper - Polar Portal{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <a href="{% url 'repository:research_list' %}" style="font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px;">
+            &larr; Cancel and Return to Repository
+        </a>
+        <h1 class="page-heading">Submit Research Paper</h1>
+        <p class="page-lead">
+            Share polar cryosphere findings, oceanographic cruise records, or climate analyses with the scientific community.
+        </p>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="form-panel">
+        <div class="form-panel-header">
+            <h2>Publication Submission Form</h2>
+            <p>Ensure accuracy in author affiliations, abstracts, and keywords.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="django-form-styled">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div style="background:#fef2f2; color:#dc2626; border-left:4px solid #ef4444; padding:12px 16px; border-radius:var(--radius-sm); margin-bottom:18px; font-size:14px;">
+                    <strong>Please correct the highlighted errors below.</strong>
+                </div>
+                {{ form.non_field_errors }}
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <div style="background:var(--color-arctic-soft); border:1px solid #bae6fd; padding:12px 16px; border-radius:var(--radius-sm); font-size:13px; color:#0369a1; margin: 18px 0;">
+                ℹ️ <strong>Editorial Policy:</strong> Submissions by contributors default to <strong>Draft</strong> status and will appear publicly once verified by an editorial staff member.
+            </div>
+
+            <div class="form-actions-row">
+                <button type="submit" class="btn btn-primary">Submit for Peer Review</button>
+                <a href="{% url 'repository:research_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

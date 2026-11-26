@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ paper.title }} - Scientific Research Repository{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <div class="container">
+        <a href="{% url 'repository:research_list' %}" style="font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px;">
+            &larr; Back to Research Repository
+        </a>
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <span class="badge badge-category">{{ paper.category.name }}</span>
+            <span class="badge" style="background:#d1fae5; color:#065f46;">{{ paper.status }}</span>
+        </div>
+        <h1 class="page-heading" style="font-size: 32px; line-height: 1.25;">{{ paper.title }}</h1>
+    </div>
+</section>
+
+<div class="container section-gap">
+    <div class="content-editorial">
+        <!-- Main Article Body -->
+        <article class="editorial-col main">
+            <div class="article-meta-summary">
+                <div>Lead Author: <strong>{{ paper.author }}</strong></div>
+                <div>Published: <strong>{{ paper.publication_date|date:"F d, Y" }}</strong></div>
+                <div>Category: <strong>{{ paper.category.name }}</strong></div>
+            </div>
+
+            <div class="article-body">
+                <h3>Abstract</h3>
+                <p style="font-size: 16px; line-height: 1.8; color: var(--color-text-main);">
+                    {{ paper.abstract }}
+                </p>
+
+                <h3>Subject Taxonomy & Keywords</h3>
+                <p style="font-family: var(--font-mono); font-size: 13px; background: var(--color-bg-page); padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+                    {{ paper.keywords }}
+                </p>
+
+                <h3 style="margin-top: 30px;">Verification & Access</h3>
+                <p>
+                    This document is preserved under institutional scientific metadata standards. If an official Digital Object Identifier (DOI) or external peer review record exists, use the link below.
+                </p>
+                <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+                    {% if paper.source_url %}
+                        <a href="{{ paper.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">External Source / DOI Link ↗</a>
+                    {% endif %}
+                    {% if paper.document %}
+                        <a href="{{ paper.document.url }}" target="_blank" class="btn btn-primary">Download Associated PDF Document</a>
+                    {% else %}
+                        <span style="font-size: 13px; color: var(--color-muted); align-self: center;">(No PDF attached to this record)</span>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+
+        <!-- Sidebar Metadata -->
+        <aside class="editorial-col sidebar">
+            <div class="sidebar-box">
+                <h3 class="box-title">Document Metadata</h3>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Repository ID</span>
+                    <span class="box-stat-num">#{{ paper.id }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Category</span>
+                    <span class="box-stat-num">{{ paper.category.name }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Publication Date</span>
+                    <span class="box-stat-num">{{ paper.publication_date }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Status</span>
+                    <span class="box-stat-num">{{ paper.status }}</span>
+                </div>
+                <div class="box-stat-item">
+                    <span class="box-stat-label">Added to Portal</span>
+                    <span class="box-stat-num">{{ paper.created_at|date:"Y-m-d" }}</span>
+                </div>
+            </div>
+
+            <div class="sidebar-box" style="margin-top: 24px;">
+                <h3 class="box-title">Need Research Data?</h3>
+                <p style="font-size: 13px; color: var(--color-muted); line-height: 1.6; margin-bottom: 14px;">
+                    Explore related research publications in <strong>{{ paper.category.name }}</strong>.
+                </p>
+                <a href="{% url 'repository:research_list' %}?category={{ paper.category.slug }}" class="btn btn-secondary btn-sm" style="width: 100%;">
+                    Browse More {{ paper.category.name }}
+                </a>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}
